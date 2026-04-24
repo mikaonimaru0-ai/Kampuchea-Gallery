@@ -1,0 +1,437 @@
+/* =========================
+   1. Import Fonts
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:wght@400;500&display=swap');
+
+/* =========================
+   2. Reset & Global Styles
+========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    text-align: center;
+    font-family: 'Lora', serif;
+    color: #e8c500;
+    background: 
+        linear-gradient(rgba(55, 52, 52, 0.8), rgba(33, 30, 30, 0.9)),
+        url("Angkor-Wat.png") no-repeat center center/cover;
+    background-attachment: fixed;
+    padding-top: 100px; 
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #ffd700;
+    text-shadow: 1px 1px 2px #000;
+}
+
+a {
+    color: #ffd700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+}
+
+/* Smooth scroll for anchor links */
+html {
+    scroll-behavior: smooth;
+    
+}
+
+/* Global transition for interactive elements */
+a, button, img, .card, .gallery-item {
+    transition: all 0.3s ease;
+}
+
+/* =========================
+   3. Navbar
+========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+/* Logo */
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #ffd700;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+/* Navigation Links */
+.nav-links a {
+    margin-left: 25px;
+    font-size: 18px;
+    font-family: 'Cinzel', serif;
+    color: #ffd700;
+    position: relative;
+}
+
+.nav-links a:hover::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #dfdfda;
+}
+
+/* =========================
+   4. Hero Section
+========================= */
+.hero {
+    height: calc(90vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    animation: fadeUp 1.5s ease-out;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #f2d96b;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(40px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* Hero Button */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: 2px solid #ffd700;
+    color: #ffd700;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    border-radius: 8px;
+}
+
+.btn:hover {
+    background: #efeee8;
+    color: black;
+}
+
+/* =========================
+   5. Gallery Section (Slider)
+========================= */
+.gallery-grid {
+    overflow: hidden;
+    width: 100%;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.gallery-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scrollGallery 80s linear infinite;
+}
+
+/* Each item stays the same */
+.gallery-item {
+    flex: 0 0 auto;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,215,0,0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 2px solid #ffd700;
+}
+
+.gallery-item p {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #ffd700;
+    padding: 12px 15px;
+    margin: 0;
+    background: rgba(0,0,0,0.5);
+    width: 100%;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Animation */
+@keyframes scrollGallery {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+/* Explore Gallery Zigzag */
+.explore-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.explore-item {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.05);
+}
+
+/* Reverse layout for even items */
+.explore-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.explore-item img {
+    width: 45%;
+    max-width: 450px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.explore-item img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.explore-text {
+    width: 50%;
+}
+
+.explore-text h3 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.explore-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+/* =========================
+   6. Culture Section
+========================= */
+.culture-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 60px 20px;
+}
+
+.card {
+    background: rgba(0,0,0,0.7);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255,215,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #f2d96b;
+}
+/* =========================
+   7. About & Feedback Section
+========================= */
+.about-content {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(255,215,0,0.2);
+    color: #ffd700;
+}
+
+.about-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 5px;
+}
+
+.about-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+/* Feedback Form */
+.about-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px auto;
+    align-items: center;
+}
+
+.about-content input, 
+.about-content textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Lora', serif;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+.about-content textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.about-content button {
+    width: 60%;
+    max-width: 200px;
+    padding: 10px 25px;
+    border: 2px solid #ffd700;
+    background: transparent;
+    color: #ffd700;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    border-radius: 8px;
+}
+
+.about-content button:hover {
+    background: #ffd700;
+    color: black;
+}
+/* =========================
+   8. Footer
+========================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    color: #d4af37;
+}
+
+.divider {
+    width: 80%;
+    margin: 30px auto;
+    text-align: center;
+    line-height: 0;           /* remove extra space */
+    font-size: 28px;           /* size of symbol */
+    color: #ffd700;            
+    position: relative;
+}
+
+.divider::before,
+.divider::after {
+    content: "";                      /* side lines */
+    display: inline-block;
+    width: 40%;                        /* length of each line */
+    border-top: 4px solid #ffd700;   
+    vertical-align: middle;
+    margin: 0 10px;                    
+}
+
+/* =========================
+   10. Responsive
+========================= */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .explore-gallery img {
+        width: 200px;
+        height: 150px;
+    }
+
+    .culture-cards {
+        padding: 40px 10px;
+        gap: 20px;
+    }
+}
